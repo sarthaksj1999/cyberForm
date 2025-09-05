@@ -1,0 +1,519 @@
+{
+    "userEmail":"user@user.in",
+    uniqueId:"wegwfhyhr24426676y4fdcfgt"
+ "businessQuestions": {
+  "name": "Anirudh",
+  "phone": "1234567890",
+  "email": "mailto:anighi@nyu.edu",
+  "companyName": "Test",
+  "country": "US",
+  "region": "Alaska",
+  "primaryIndustry": "52",
+  "employeeCount": "51 - 250",
+  "annualRevenue": "123",
+  "revenue2023": "123",
+  "revenue2022": "123",
+  "cybersecurityBudget": "10",
+  "regulations": [
+   "None"
+  ],
+  "personalRecords": [
+   "PCI (Payment Card Information)"
+  ],
+  "recentBreach": "Yes",
+  "incidentCount": "5",
+  "dataExposed": [
+   "PII (Personally Identifiable Information)"
+  ],
+  "recordsExposed": "",
+  "incidentFixed": "No",
+  "hasInsurance": "No",
+  "insuranceCarrier": "",
+  "insuranceCoverage": [
+   "Business Interruption Loss",
+   "Incident Response Costs"
+  ],
+  "existingDeductibles": "",
+  "PCI (Payment Card Information)": {
+   "records": "123"
+  },
+  "PII (Personally Identifiable Information)": {
+   "recordsExposed": "123"
+  },
+  "Business Interruption Loss": {
+   "coverageAmount": "124",
+   "deductibleAmount": "0"
+  },
+  "Incident Response Costs": {
+   "coverageAmount": "455",
+   "deductibleAmount": "0"
+  }
+ },
+ "assessmentData": {
+  "assessmentType": "None",
+  "assessmentScore": 0
+ },
+ "securityQuestions": {
+  "useMFA": "No",
+  "remoteAccess": "Yes",
+  "remoteAccessTypes": [
+   "Cybersecurity Professionals (Teams that protect computers and online information)",
+   "Business Continuity/ Disaster Recovery Teams (Teams that keep the business running and fix things if something goes wrong)"
+  ],
+  "securityTraining": "Twice a year",
+  "incidentResponseTraining": "Every 3 months",
+  "computerSafety": "Every month",
+  "fixProblems": "No",
+  "updatesIn30Days": "No",
+  "dataEncryption": "No",
+  "dataBacking": "Every day/ Every week",
+  "thirdPartyControls": "No",
+  "edrTools": "No",
+  "handlingAlerts": "By the end of the day"
+ }
+}
+
+
+// get response fetch all forms
+{
+  "success": true,
+  "data": [
+    {
+      "userEmail": "amanpalsambhalkha@gmail.com",
+      "uniqueId": "wegwfhyhr24426676y4fdcfgt",
+      "businessQuestions": {
+        "businessQuestions": {
+          "name": "Anirudh",
+          "phone": "1234567890",
+          "email": "mailto:anighi@nyu.edu",
+          "companyName": "Test",
+          "country": "US",
+          "region": "Alaska",
+          "primaryIndustry": "52",
+          "employeeCount": "51 - 250",
+          "annualRevenue": "123",
+          "revenue2023": "123",
+          "revenue2022": "123",
+          "cybersecurityBudget": "10",
+          "regulations": [
+            "None"
+          ],
+          "personalRecords": [
+            "PCI (Payment Card Information)"
+          ],
+          "recentBreach": "Yes",
+          "incidentCount": "5",
+          "dataExposed": [
+            "PII (Personally Identifiable Information)"
+          ],
+          "recordsExposed": "",
+          "incidentFixed": "No",
+          "hasInsurance": "No",
+          "insuranceCarrier": "",
+          "insuranceCoverage": [
+            "Business Interruption Loss",
+            "Incident Response Costs"
+          ],
+          "existingDeductibles": ""
+        },
+        "_id": "67c48544b5b7b654b6e24041",
+        "userEmail": "amanpalsambhalkha@gmail.com",
+        "uniqueId": "wegwfhyhr24426676y4fdcfgt",
+        "__v": 0,
+        "createdAt": "2025-03-02T16:20:20.832Z",
+        "updatedAt": "2025-03-02T16:20:51.600Z"
+      },
+      "assessmentData": {
+        "assessmentData": {
+          "assessmentType": "None",
+          "assessmentScore": 0
+        },
+        "_id": "67c485ffb5b7b654b6e24092",
+        "userEmail": "amanpalsambhalkha@gmail.com",
+        "uniqueId": "wegwfhyhr24426676y4fdcfgt",
+        "__v": 0,
+        "createdAt": "2025-03-02T16:23:27.185Z",
+        "updatedAt": "2025-03-02T16:23:27.185Z"
+      },
+      "securityQuestions": {
+        "securityQuestions": {
+          "useMFA": "No",
+          "remoteAccess": "Yes",
+          "remoteAccessTypes": [
+            "Cybersecurity Professionals (Teams that protect computers and online information)",
+            "Business Continuity/ Disaster Recovery Teams (Teams that keep the business running and fix things if something goes wrong)"
+          ],
+          "securityTraining": "Twice a year",
+          "incidentResponseTraining": "Every 3 months",
+          "computerSafety": "Every month",
+          "fixProblems": "No",
+          "updatesIn30Days": "No",
+          "dataEncryption": "No",
+          "dataBacking": "Every day/ Every week",
+          "thirdPartyControls": "No",
+          "edrTools": "No",
+          "handlingAlerts": "By the end of the day"
+        },
+        "_id": "67c486dfb5b7b654b6e240ee",
+        "uniqueId": "wegwfhyhr24426676y4fdcfgt",
+        "userEmail": "amanpalsambhalkha@gmail.com",
+        "__v": 0,
+        "createdAt": "2025-03-02T16:27:10.998Z",
+        "updatedAt": "2025-03-02T16:27:54.906Z"
+      }
+    },
+    {
+      "userEmail": "amanpalsambhalkha@gmail.com",
+      "uniqueId": "2nd",
+      "businessQuestions": {
+        "businessQuestions": {
+          "name": "Anirudh",
+          "phone": "1234567890",
+          "email": "mailto:anighi@nyu.edu",
+          "companyName": "Test",
+          "country": "US",
+          "region": "Alaska",
+          "primaryIndustry": "52",
+          "employeeCount": "51 - 250",
+          "annualRevenue": "123",
+         * "revenue2023": "123",
+         * "revenue2022": "123",
+          "cybersecurityBudget": "10",
+          "regulations": [
+            "None"
+          ],
+          "personalRecords": [
+            "PCI (Payment Card Information)"
+          ],
+          "recentBreach": "Yes",
+          "incidentCount": "5",
+          "dataExposed": [
+            "PII (Personally Identifiable Information)"
+          ],
+          "recordsExposed": "",
+          "incidentFixed": "No",
+          "hasInsurance": "No",
+          "insuranceCarrier": "",
+          "insuranceCoverage": [
+            "Business Interruption Loss",
+            "Incident Response Costs"
+          ],
+          "existingDeductibles": ""
+        },
+        "_id": "67c48ad8b5b7b654b6e24295",
+        "uniqueId": "2nd",
+        "userEmail": "amanpalsambhalkha@gmail.com",
+        "__v": 0,
+        "createdAt": "2025-03-02T16:44:08.209Z",
+        "updatedAt": "2025-03-02T16:44:08.209Z"
+      },
+      "assessmentData": {},
+      "securityQuestions": {}
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+ "businessQuestions": {
+  "name": "Anirudh",
+  "phone": "1234567890",
+  "email": "mailto:anighi@nyu.edu",
+  "companyName": "Test",
+  "country": "US",
+  "region": "Alaska",
+  "primaryIndustry": "52",
+  "employeeCount": "51 - 250",
+  "annualRevenue": "123",
+  "revenue2023": "123",
+  "revenue2022": "123",
+  "cybersecurityBudget": "10",
+  "regulations": [
+   "None"
+  ],
+  "personalRecords": [
+   "PCI (Payment Card Information)"
+  ],
+  "recentBreach": "Yes",
+  "incidentCount": "5",
+  "dataExposed": [
+   "PII (Personally Identifiable Information)"
+  ],
+  "recordsExposed": "",
+  "incidentFixed": "No",
+  "hasInsurance": "No",
+  "insuranceCarrier": "",
+  "insuranceCoverage": [
+   "Business Interruption Loss",
+   "Incident Response Costs"
+  ],
+  "existingDeductibles": "",
+  "PCI (Payment Card Information)": {
+   "records": "123"
+  },
+  "PII (Personally Identifiable Information)": {
+   "recordsExposed": "123"
+  },
+  "Business Interruption Loss": {
+   "coverageAmount": "124",
+   "deductibleAmount": "0"
+  },
+  "Incident Response Costs": {
+   "coverageAmount": "455",
+   "deductibleAmount": "0"
+  }
+ },
+ "assessmentData": {
+  "assessmentType": "None",
+  "assessmentScore": 0
+ },
+ "securityQuestions": {
+  "useMFA": "No",
+  "remoteAccess": "Yes",
+  "remoteAccessTypes": [
+   "Cybersecurity Professionals (Teams that protect computers and online information)",
+   "Business Continuity/ Disaster Recovery Teams (Teams that keep the business running and fix things if something goes wrong)"
+  ],
+  "securityTraining": "Twice a year",
+  "incidentResponseTraining": "Every 3 months",
+  "computerSafety": "Every month",
+  "fixProblems": "No",
+  "updatesIn30Days": "No",
+  "dataEncryption": "No",
+  "dataBacking": "Every day/ Every week",
+  "thirdPartyControls": "No",
+  "edrTools": "No",
+  "handlingAlerts": "By the end of the day"
+ }
+}
+
+
+
+
+
+
+
+
+
+
+
+{
+    "businessQuestions": {
+        "name": "Aman pal",
+        "phone": "0860 722 7118",
+        "email": "abhishek12@manras.com",
+        "companyName": "EKARIGAR",
+        "country": "USA",
+        "region": "California",
+        "primaryIndustry": "21",
+        "employeeCount": "51 - 250",
+        "annualRevenue": "120000",
+        "revenue2023": "120000",
+        "revenue2022": "110000",
+        "regulations": [
+            "HIPAA",
+            "OCC"
+        ],
+        "personalRecords": [
+            "PII",
+            "PCI",
+            "PHI"
+        ],
+        "recentBreach": "Yes",
+        "incidentCount": "5",
+        "dataExposed": [],
+        "recordsExposed": "",
+        "incidentFixed": "Yes",
+        "hasInsurance": "Yes",
+        "insuranceCarrier": "ekas",
+        "insuranceCoverage": [
+            "Business Interruption Loss",
+            "Incident Response Costs"
+        ],
+        "existingDeductibles": "No",
+        "PCI (Payment Card Information)": {
+            "records": "40"
+        },
+        "PII (Personally Identifiable Information)": {
+            "recordsExposed": "20"
+        },
+        "Business Interruption Loss": {
+            "coverageAmount": "2312545",
+            "deductibleAmount": "65515"
+        },
+        "Incident Response Costs": {
+            "coverageAmount": "51198",
+            "deductibleAmount": "520"
+        }
+    },
+    "assessmentData": {
+        "assessmentType": "PenTest",
+        "assessmentScore": 5
+    },
+    "securityQuestions": {
+        "useMFA": "Yes",
+        "remoteAccess": "Yes",
+        "remoteAccessTypes": [
+            "Business Continuity Teams",
+            "Cybersecurity Professionals"
+        ],
+        "securityTraining": "Once a year",
+        "incidentResponseTraining": "Once a year",
+        "computerSafety": "",
+        "fixProblems": "",
+        "updatesIn30Days": "Yes",
+        "dataEncryption": "Yes",
+        "dataBacking": "Daily",
+        "thirdPartyControls": "Yes",
+        "edrTools": "CrowdStrike Falcon",
+        "handlingAlerts": ""
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   Step3. ---->
+                    "personalRecords": ["PCI (Payment Card Information)","PII (Personally Identifiable Information)","PHI (Protected Health Information)"],  // Create three seperate check input if i check then push in personalRecords and if unchecked then pop it from array agr hai to
+                    "dataExposed": ["PCI (Payment Card Information)","PII (Personally Identifiable Information)","PHI (Protected Health Information)"],  // Create three seperate check input if i check then push in dataExposed and if unchecked then pop it from array agr hai to
+                    "PCI":{
+                        records:" " , // input ,type number, enable if personalRecords array having "PCI (Payment Card Information)" and required if not (select is unchecked) then disable and value is "" ,not required 
+                        recordsExposed:" " , // input ,type number, enable if dataExposed array having "PCI (Payment Card Information)" and required if not (select is unchecked) then disable and value is "" ,not required 
+                        
+                    },
+                    "PII":{
+                        records:" " , // input ,type number, enable if personalRecords array having "PII (Personally Identifiable Information)" and required if not (select is unchecked) then disable and value is "" ,not required 
+                        recordsExposed:" " , // input ,type number, enable if dataExposed array having "PII (Personally Identifiable Information)" and required if not (select is unchecked) then disable and value is "" ,not required 
+                        
+                    },
+                    "PHI":{
+                        records:" " , // input ,type number, enable if personalRecords array having "PHI (Protected Health Information)" and required if not (select is unchecked) then disable and value is "" ,not required 
+                        recordsExposed:" " , // input ,type number, enable if dataExposed array having "PHI (Protected Health Information)" and required if not (select is unchecked) then disable and value is "" ,not required 
+                        
+                    },
+                    "recentBreach": "Yes", // radio button Yes or No , agr yes hai to data expose ke check input ,  phi,pci,pii ke recored exposed is visible  , if not then not visible and dataExposed is empty [] and 
+                    "incidentCount": "5",   // visible and required  if recentBreach is Yes othervise hidden and not required
+                    "incidentFixed": "No",  // // visible and required  if recentBreach is Yes othervise hidden and not required
+
+
+
+
+
+{
+    "businessQuestions": {
+        "name": "Aman pal",
+        "phone": "08607227118",
+        "email": "abhishek12@manras.com",
+        "companyName": "EKARIGAR",
+        "country": "USA",
+        "region": "California",
+        "primaryIndustry": "21",
+        "employeeCount": "251 - 1,000",
+        "annualRevenue": "120000",
+        "revenue2023": "100000",
+        "revenue2022": "110000",
+        "cybersecurityBudget": "20",
+        "regulations": [
+            "HIPAA"
+        ],
+        "personalRecords": [
+             "PII (Personally Identifiable Information)",  
+   "PCI (Payment Card Information)",            
+   "PHI (Protected Health Information)"
+            // "PCI (Payment Card Information)"
+            // "PII (Protected Identifiable Information)",
+            // "PHI (Protected Health Information)"
+        ],
+        "recentBreach": "Yes",
+        "incidentCount": "5",
+        "dataExposed": [
+            "PCI (Payment Card Information)",
+            "PII (Protected Identifiable Information)",
+            "PHI (Protected Health Information)"
+        ],
+        "recordsExposed": "",
+        "incidentFixed": "No",
+        "hasInsurance": "Yes",
+        "insuranceCarrier": "tata agi",
+        "insuranceCoverage": [
+            "Business Interruption Loss",
+            "Incident Response Costs"
+        ],
+        "existingDeductibles": "Yes",
+        "PCI (Payment Card Information)": {
+            "records": "22222"
+        },
+        "PII (Personally Identifiable Information)": {
+            "recordsExposed": "5555555",
+            "records": "22222"
+        },
+        "PHI (Protected Health Information)": {
+   "records": "0",
+   "recordsExposed": "0"
+  },
+        "Business Interruption Loss": {
+            "coverageAmount": "120000",
+            "deductibleAmount": "110000"
+        },
+        "Incident Response Costs": {
+            "coverageAmount": "1000000",
+            "deductibleAmount": "10005"
+        }
+    },
+    "assessmentData": {
+        "assessmentType": "PENTEST",
+        "assessmentScore": 5
+    },
+    "securityQuestions": {
+        "useMFA": "Yes",
+        "remoteAccess": "Yes",
+        "remoteAccessTypes": [
+            "Business Continuity Teams",
+            "IT Support Staff"
+        ],
+        "securityTraining": "Once a year",
+        "incidentResponseTraining": "Once a year",
+        "computerSafety": "Every month",
+        "fixProblems": "vvty",
+        "updatesIn30Days": "No",
+        "dataEncryption": "No",
+        "dataBacking": "We do not backup our files",
+        "thirdPartyControls": "No",
+        "edrTools": "Microsoft Defender",
+        "handlingAlerts": "By the end oy"
+    }
+}

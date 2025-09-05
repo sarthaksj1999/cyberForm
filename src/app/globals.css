@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Theinhardt';
+  src: url('/Theinhardt-Regular.18c88f92.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Theinhardt';
+  src: url('/Theinhardt-Medium.ef35c2f5.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cambon';
+  src: url('/Cambon-Bold.a83f694d.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --foreground: #000000;
+  --background: #ffffff;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Theinhardt', Arial, Helvetica, sans-serif;
+}
+
+.cambon{
+  font-family: 'Cambon', Arial, Helvetica, sans-serif !important;
+}
+
+.step label{
+  padding-bottom: .8rem;
+}
+
+.radio-con label {
+  padding-bottom: 0;
+  font-size: 1rem;
+}
+
+.radio-con {
+  font-size: 1.2rem;
+
+}
+
+
+.select-con label{
+  padding-bottom: .8rem;
+  /* background-color: aqua; */
+  display: flex;
+  flex-direction: column;
+  /* font-weight: 400; */
+  font-size: 1.2rem;
+
+}
+.select-con select{
+  background-color: #1F2937;
+}
+
+.bg-opacity-30{
+  fill-opacity: 20;
+}
+
+
+
+
+.next {
+  padding: 8px 40px; /* Equivalent to px-10 py-2 */
+  border: 1px solid #00d2d4; /* Equivalent to border-[#00d2d4] */
+  color: #00d2d4; /* Equivalent to text-[#00d2d4] */
+  border-radius: 9999px; /* Equivalent to rounded-full */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Smooth hover effect */
+}
+
+.next:hover {
+  background-color: #00d2d4; /* Equivalent to hover:bg-[#00d2d4] */
+  color: white; /* Equivalent to hover:text-white */
+}
+
+
+
+
+/* Hide increment & decrement arrows in number inputs */
+input[type="number"]::-webkit-inner-spin-button, 
+input[type="number"]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+}
+
+
+
+.page-break {
+  page-break-before: always;
+}
+
+
+@media print {
+  #report1,#report {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    /* background-color: #1f2937 !important; example color */
+    color: white !important; /* ensure text is visible */
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #report1, #report1 * , #report, #report *{
+    visibility: visible;
+  }
+
+  #report1 , #report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    /* height: 1080px; */
+  }
+  
+  #report .conpr{
+    display: flex;
+    flex-direction: row; 
+
+   
+  }
+
+ 
+
+
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    visibility: hidden;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+}
+
+.fade-in-section {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.fade-in-section > div {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+.fade-in-section.is-visible > div {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Calculate animation delays dynamically using CSS custom properties */
+.fade-in-section.is-visible > div {
+  animation-delay: calc(0.3s + (var(--child-index, 0) * 0.1s));
+}
+
+
+.hovershadow:hover{
+  text-shadow: 0 0 .4px #054742, 0 0 .4px #054742;
+}

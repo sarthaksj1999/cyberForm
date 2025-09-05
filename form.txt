@@ -1,0 +1,796 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import BusinessStep1 from "../businessSteps/BusinessStep1";
+import BusinessStep2 from "../businessSteps/BusinessStep2";
+import BusinessStep3 from "../businessSteps/BusinessStep3";
+import BusinessStep4 from "../businessSteps/BusinessStep4";
+import SecurityStep1 from "../securitysteps/SecurityStep1";
+import SecurityStep2 from "../securitysteps/SecurityStep2";
+import SecurityStep3 from "../securitysteps/SecurityStep3";
+import SecurityStep4 from "../securitysteps/SecurityStep4";
+import AssessmentStep from "../assessment/Assessment";
+import StepIndicator from "./StepIndicator";
+import { verify } from "jsonwebtoken";
+import api from "@/app/utils/config/axiosInstance";
+import Report from "./Report";
+import axios from "axios";
+import AuthGuard from "./AuthGuard";
+
+// import securityquestions from "@/app/utils/models/securityquestions";
+
+const steps = {
+  business: [BusinessStep1, BusinessStep2, BusinessStep3, BusinessStep4],
+  assessment: [AssessmentStep],
+  security: [SecurityStep1, SecurityStep2, SecurityStep3, SecurityStep4],
+};
+
+// ✅ **Initialize Data Structure**
+const initialData = {
+  businessQuestions: {
+    name: "", //1
+    phone: "", //1
+    email: "", //1
+    companyName: "", //2
+    country: "", //2
+    region: "", //2
+    primaryIndustry: "", //2
+    employeeCount: "", //2
+    annualRevenue: "", //2
+    revenue2023: "", //2
+    revenue2022: "", //2
+    cyberSecurityBudget: "", //2
+    regulations: [], //2 -- optional but if have value then ese related me bhi value honi chahiye
+    personalRecords: [], //3
+    recentBreach: "", //3
+    incidentCount: "", //3
+    dataExposed: [], // not consider
+    recordsExposed: "", // 3
+    incidentFixed: "", //3
+    hasInsurance: "", //4
+    insuranceCarrier: "", //4
+    insuranceCoverage: [], //4 ['PCI',"PHI","PII"] IF HAVING VALUE PLEASE CHECK VALUE IS NOT EMPTY
+    existingDeductibles: "", //3
+    PCI: {
+      //4
+      records: "",
+    },
+    PHI: {
+      //4
+      records: "",
+    },
+    PII: {
+      //4
+      recordsExposed: "",
+    },
+    BusinessInterruptionLoss: {
+      // related to business coverage
+      coverageAmount: "", //3
+      deductibleAmount: "", //3
+    },
+    IncidentResponseCosts: {
+      coverageAmount: "", //3
+      deductibleAmount: "", //3
+    },
+  },
+  assessmentData: {
+    assessmentType: "", //1
+    assessmentScore: 0, //1
+  },
+  securityQuestions: {
+    useMFA: "", //1
+    remoteAccess: "", //1
+    remoteAccessTypes: [], //OPTIONAL(NOT CHECK)
+    securityTraining: "", //1
+    incidentResponseTraining: "", //2
+    computerSafety: "", //OPTIONAL
+    fixProblems: "", //OPTIONAL
+    updatesIn30Days: "", //3
+    dataEncryption: "", //3
+    dataBacking: "", //3
+    thirdPartyControls: "", //4
+    edrTools: "", //4
+    handlingAlerts: "", //OPTIONAL
+  },
+};
+
+const Form = () => {
+  const [currentTab, setCurrentTab] = useState("business");
+  const [currentStep, setCurrentStep] = useState(0);
+  const [finalData, setFinalData] = useState(initialData);
+  const [formfilled, setFormFilled] = useState(false);
+  const [reportData, setreportData] = useState({});
+  const [stepError, setStepError] = useState([]);
+  const [stepBusinessCompleted, setstepBusinessCompleted] = useState(false);
+  const [stepAssessmentCompleted, setstepAssessmentCompleted] = useState(false);
+
+  // let uniqueId=''
+
+    
+
+
+
+
+
+  const checkError = () => {
+    let errors = [];
+    if (currentTab == "business") {
+      if (currentStep == 0) {
+        if (!finalData.businessQuestions.name) {
+          errors.push("name");
+        }
+        if (!finalData.businessQuestions.email) {
+          errors.push("email");
+        }
+        if (!finalData.businessQuestions.phone) {
+          errors.push("phone");
+        }
+      } else if (currentStep == 1) {
+        if (!finalData.businessQuestions.companyName) {
+          errors.push("company name");
+        }
+
+        if (!finalData.businessQuestions.country) {
+          errors.push(" country");
+        }
+        if (!finalData.businessQuestions.region) {
+          errors.push("region");
+        }
+        if (!finalData.businessQuestions.primaryIndustry) {
+          errors.push("primary industry");
+        }
+        if (!finalData.businessQuestions.employeeCount) {
+          errors.push("employee count");
+        }
+        if (!finalData.businessQuestions.annualRevenue) {
+          errors.push("annual Revenue");
+        }
+        if (!finalData.businessQuestions.revenue2022) {
+          errors.push("revenue2022");
+        }
+        if (!finalData.businessQuestions?.revenue2023) {
+          errors.push("revenue2023");
+        }
+        if (!finalData.businessQuestions?.cyberSecurityBudget) {
+          errors.push("cyberSecurityBudget");
+        }
+        if (!finalData.businessQuestions.regulations) {
+          errors.push("regulations");
+        }
+      } else if (currentStep == 2) {
+        if (finalData.businessQuestions?.recentBreach == "Yes") {
+          if (!finalData.businessQuestions?.incidentCount) {
+            errors.push("incidentCount");
+          }
+          if (!finalData.businessQuestions?.incidentFixed) {
+            errors.push("incidentFixed");
+          }
+        }
+
+        if (finalData.businessQuestions?.personalRecords.includes("PCI (Payment Card Information)")) {
+          if (!finalData.businessQuestions?.PCI?.records) {
+            errors.push(" PCI ");
+          }
+        }
+        if (finalData.businessQuestions?.personalRecords.includes( "PII (Personally Identifiable Information)")) {
+          if (!finalData.businessQuestions?.PII?.recordsExposed) {
+            errors.push(" PII ");
+          }
+        }
+        if (finalData.businessQuestions?.personalRecords.includes("PHI")) {
+          if (!finalData.businessQuestions?.PHI?.records) {
+            errors.push(" PHI ");
+          }
+        }
+      } else if (currentStep == 3) {
+        if (finalData.businessQuestions?.hasInsurance == "Yes") {
+          if (!finalData.businessQuestions?.insuranceCarrier) {
+            errors.push(" insurance Carrier ");
+          }
+          if (!finalData.businessQuestions?.existingDeductibles) {
+            errors.push(" existing Deductibles ");
+          }
+        } else if (finalData.businessQuestions?.hasInsurance == "No") {
+          if (
+            finalData.businessQuestions?.insuranceCoverage.includes(
+              "Business Interruption Loss"
+            )
+          ) {
+            if (
+              !finalData.businessQuestions?.BusinessInterruptionLoss
+                ?.coverageAmount
+            ) {
+              errors.push("Business Interruption Loss");
+            }
+            if (
+              !finalData.businessQuestions?.BusinessInterruptionLoss
+                ?.deductibleAmount
+            ) {
+              errors.push("Business Deductible Amount");
+            }
+          }
+
+          if (
+            finalData.businessQuestions?.insuranceCoverage.includes(
+              "Incident Response Costs"
+            )
+          ) {
+            if (
+              !finalData.businessQuestions?.IncidentResponseCosts?.coverageAmount
+            ) {
+              errors.push("Incident Coverage Amount");
+            }
+            if (
+              !finalData.businessQuestions?.IncidentResponseCosts
+                ?.deductibleAmount
+            ) {
+              errors.push("Incident Deductible Amount");
+            }
+          }
+        }
+      }
+    } else if (currentTab == "assessment") {
+      if (!finalData.assessmentData.assessmentType) {
+        errors.push("assessment type ");
+      } else if (finalData.assessmentData.assessmentType) {
+        if (finalData.assessmentData.assessmentType == "PenTest") {
+          if (!finalData.assessmentData?.assessmentScore) {
+            errors.push("Assessment Score");
+          }
+        }
+      }
+    } else if (currentTab == "security") {
+      if (currentStep == 0) {
+        if (!finalData.securityQuestions?.useMFA) {
+          errors.push(" useMFA");
+        }
+        // if (!finalData.securityQuestions?.securityTraining) {
+        //   errors.push(" securityTraining");
+        // }
+        // if (!finalData.securityQuestions?.hasInsurance) {
+        //   errors.push(" hasInsurance")
+        // }
+        // if (!finalData.securityQuestions?.dataBackup) {
+        //   errors.push(" dataBackup")
+        // }
+        if (!finalData.securityQuestions?.remoteAccess) {
+          errors.push(" remoteAccess");
+        }
+        if (finalData.securityQuestions?.remoteAccess == "Yes") {
+          if (finalData.securityQuestions?.remoteAccessTypes.length == 0) {
+            errors.push(" remoteAccessTypes");
+          }
+        }
+      } else if (currentStep == 1) {
+        if (!finalData.securityQuestions?.incidentResponseTraining) {
+          errors.push(" incidentResponseTraining");
+        }
+        if (!finalData.securityQuestions?.securityTraining) {
+          errors.push(" security Training");
+        }
+      } else if (currentStep == 2) {
+        if (!finalData.securityQuestions?.updatesIn30Days) {
+          errors.push(" updatesIn30Days");
+        }
+        if (!finalData.securityQuestions?.dataEncryption) {
+          errors.push(" data Encryption");
+        }
+        if (!finalData.securityQuestions?.dataBacking) {
+          errors.push(" data Back up");
+        }
+      } else if (currentStep == 3) {
+        if (!finalData.securityQuestions?.thirdPartyControls) {
+          errors.push(" thirdPartyControls");
+        }
+        if (!finalData.securityQuestions?.edrTools) {
+          errors.push(" edrTools");
+        }
+      }
+    }
+
+    setStepError(errors);
+    return errors; // Return errors array for checking immediately
+  };
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    setFinalData((prevData) => {
+      let updatedData = { ...prevData };
+
+      let targetData;
+      if (currentTab === "business") {
+        targetData = updatedData.businessQuestions;
+      } else if (currentTab === "assessment") {
+        targetData = updatedData.assessmentData;
+      } else if (currentTab === "security") {
+        targetData = updatedData.securityQuestions;
+      }
+
+      // ✅ Handle Nested Object Fields (e.g., BusinessInterruptionLoss.coverageAmount)
+      if (name.includes(".")) {
+        const [parentKey, childKey] = name.split(".");
+        targetData[parentKey] = {
+          ...targetData[parentKey],
+          [childKey]: value,
+        };
+      } else {
+        targetData[name] = type === "checkbox" ? checked : value;
+      }
+
+      return updatedData;
+    });
+  };
+
+  // ✅ **Handle Array Inputs (For Multi-Select Fields)**
+  const handleArrayChange = (name, value) => {
+    setFinalData((prevData) => {
+      let updatedData = { ...prevData };
+
+      if (currentTab === "business") {
+        updatedData.businessQuestions[name] = value;
+      } else if (currentTab === "security") {
+        updatedData.securityQuestions[name] = value;
+      }
+
+      return updatedData;
+    });
+  };
+
+  // ✅ **Submit Functions**
+  const submitBusiness = () => {
+    const id = localStorage.getItem("uniqueId");
+    const postBusiness = async () => {
+      try {
+        const response = await api.post("/submit/business-questions", {
+          uniqueId: id,
+          step: [currentStep + 1],
+          businessQuestions: finalData.businessQuestions,
+        });
+
+        console.log("Response:", response.data);
+      } catch (error) {
+        console.error(
+          "Error:",
+          error.response ? error.response.data : error.message
+        );
+      }
+    };
+
+    postBusiness();
+    console.log("🚀 Business Data Submitted:", finalData.businessQuestions);
+  };
+
+  const submitAssessment = () => {
+    const id = localStorage.getItem("uniqueId");
+    const postBusiness = async () => {
+      try {
+        const response = await api.post("/submit/assessment", {
+          uniqueId: id,
+          step: [currentStep + 1],
+          assessmentData: finalData.assessmentData,
+        });
+
+        console.log("Response:", response.data);
+      } catch (error) {
+        console.error(
+          "Error:",
+          error.response ? error.response.data : error.message
+        );
+      }
+    };
+
+    postBusiness();
+    console.log("🚀 Assessment Data Submitted:", finalData.assessmentData);
+  };
+
+  const submitSecurity = () => {
+    const id = localStorage.getItem("uniqueId");
+    const postBusiness = async () => {
+      try {
+        const response = await api.post("/submit/security-questions", {
+          uniqueId: id,
+          step: [currentStep + 1],
+          securityQuestions: finalData.securityQuestions,
+        });
+
+        console.log("Response:", response.data);
+      } catch (error) {
+        console.error(
+          "Error:",
+          error.response ? error.response.data : error.message
+        );
+      }
+    };
+
+    postBusiness();
+    console.log("🚀 Security Data Submitted:", finalData.securityQuestions);
+  };
+
+  const submitAnalyze = () => {
+    console.log("      -------");
+    const dataAn = {
+      businessQuestions: {
+            "name": finalData.businessQuestions?.name,
+            "phone": finalData.businessQuestions?.phone,
+            "email": finalData.businessQuestions?.email,
+            "companyName": finalData.businessQuestions?.companyName,
+            "country": finalData.businessQuestions?.country || "US",
+            "region": finalData.businessQuestions?.region,
+            "primaryIndustry": finalData.businessQuestions?.primaryIndustry,
+            "employeeCount": finalData.businessQuestions?.employeeCount,
+            "annualRevenue": finalData.businessQuestions?.annualRevenue,
+            "revenue2023": finalData.businessQuestions?.revenue2023,
+            "revenue2022": finalData.businessQuestions?.revenue2022,
+            "cybersecurityBudget": finalData.businessQuestions?.cyberSecurityBudget,
+            "regulations": finalData.businessQuestions?.regulations || ["None"],
+            "personalRecords": ["PCI (Payment Card Information)"],
+            "recentBreach": finalData.businessQuestions?.recentBreach || "Yes",
+            "incidentCount": finalData.businessQuestions?.incidentCount || "5",
+            "dataExposed": finalData.businessQuestions?.dataExposed || ["PII (Personally Identifiable Information)"],
+            "recordsExposed": finalData.businessQuestions?.recordsExposed || "",
+            "incidentFixed": finalData.businessQuestions?.incidentFixed || "No",
+            "hasInsurance": finalData.businessQuestions?.hasInsurance || "No",
+            "insuranceCarrier": finalData.businessQuestions?.insuranceCarrier || "",
+            "insuranceCoverage": finalData.businessQuestions?.insuranceCoverage || [
+              "Business Interruption Loss",
+              "Incident Response Costs"
+            ],
+            "existingDeductibles": finalData.businessQuestions?.existingDeductibles || "",
+            "PCI (Payment Card Information)": {
+              "records": finalData.businessQuestions?.PCI?.records || "123"
+            },
+            "PII (Personally Identifiable Information)": {
+              "recordsExposed": finalData.businessQuestions?.PII?.recordsExposed || "123"
+            },
+            "Business Interruption Loss": {
+              "coverageAmount": finalData.businessQuestions?.BusinessInterruptionLoss?.coverageAmount || "124",
+              "deductibleAmount": finalData.businessQuestions?.BusinessInterruptionLoss?.deductibleAmount || "0"
+            },
+            "Incident Response Costs": {
+              "coverageAmount": finalData.businessQuestions?.IncidentResponseCosts?.coverageAmount || "455",
+              "deductibleAmount": finalData.businessQuestions?.IncidentResponseCosts?.deductibleAmount || "0"
+            }
+          },
+          "assessmentData": {
+            "assessmentType": finalData.assessmentData?.assessmentType || "None",
+            "assessmentScore": finalData.assessmentData?.assessmentScore || 0
+          },
+          "securityQuestions": {
+            "useMFA": finalData.securityQuestions?.useMFA || "No",
+            "remoteAccess": finalData.securityQuestions?.remoteAccess || "Yes",
+            "remoteAccessTypes": finalData.securityQuestions?.remoteAccessTypes || [
+              "Cybersecurity Professionals (Teams that protect computers and online information)",
+              "Business Continuity/ Disaster Recovery Teams (Teams that keep the business running and fix things if something goes wrong)"
+            ],
+            "securityTraining": finalData.securityQuestions?.securityTraining || "Twice a year",
+            "incidentResponseTraining": finalData.securityQuestions?.incidentResponseTraining || "Every 3 months",
+            "computerSafety": finalData.securityQuestions?.computerSafety || "Every month",
+            "fixProblems": finalData.securityQuestions?.fixProblems || "No",
+            "updatesIn30Days": finalData.securityQuestions?.updatesIn30Days || "No",
+            "dataEncryption": finalData.securityQuestions?.dataEncryption || "No",
+            "dataBacking": finalData.securityQuestions?.dataBacking || "Every day/ Every week",
+            "thirdPartyControls": finalData.securityQuestions?.thirdPartyControls || "No",
+            "edrTools": finalData.securityQuestions?.edrTools || "No",
+            "handlingAlerts": finalData.securityQuestions?.handlingAlerts || "By the end of the day"
+          }
+    };
+
+    console.log(dataAn);
+
+    const postData = async () => {
+      try {
+        const response = await axios.post(
+          "https://cyber-risk-insurability.onrender.com/submit",
+          dataAn,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (response.ok) {
+          setreportData(response.data);
+        }
+
+        console.log("Response:", response.data);
+      } catch (error) {
+        console.error(
+          "Error:",
+          error.response ? error.response.data : error.message
+        );
+      }
+    };
+
+    // Call the function
+    postData();
+  };
+
+  // const verifyStep =()=>{
+  //   if (currentTab=='business') {
+  //     if (currentStep == 0) {
+  //       if (initialData.businessQuestions.name == "") {
+  //         setbusinessError((prev) => ({
+  //           ...prev,
+  //           step1: {
+  //             status: true,
+  //             reqired: [...new Set([...prev.step1.reqired, "name"])]
+  //           },
+  //         }
+  //       ));
+  //       }
+
+  //       if (initialData.businessQuestions.email == "") {
+  //         setbusinessError((prev) => ({
+  //           ...prev,
+  //           step1: {
+  //             status: true,
+  //             reqired: [...new Set([...prev.step1.reqired, "email"])]
+  //           },
+  //         }
+  //       ));
+  //       }
+
+  //       if (initialData.businessQuestions.phone == "") {
+  //         setbusinessError((prev) => ({
+  //           ...prev,
+  //           step1: {
+  //             status: true,
+  //             reqired: [...new Set([...prev.step1.reqired, "phone"])]
+  //           },
+  //         }
+  //       ));
+  //       }
+
+  //     }else if(currentStep==1){
+  //       if (initialData.businessQuestions.name=="" ||initialData.businessQuestions.phone=="" || initialData.businessQuestions.email=="") {
+  //         alert("please fill all field")
+  //       }
+  //       return
+  //     }
+  //   }
+  // }
+
+  // ✅ **Handle Next Step**
+  const handleNext = () => {
+    // checkError()
+    const errors = checkError(); // Directly store returned errors
+  
+    if (errors.length > 0) {
+      console.log("Validation Errors:", errors);
+      return;
+    }
+    if(currentStep=="business" && currentTab==3){
+      stepBusinessCompleted(true)
+    }
+    if(currentStep=="assessment" ){
+      stepAssessmentCompleted(true)
+    }
+   
+
+    // verifyStep();
+    // if(currentStep==0){
+    //   businessError.step1.status && alert( businessError.step1.reqired.join(" , ")+ ' are required') ; return
+    // }
+    //  if (!stepError.length==0) {
+    //   return console.log(stepError);
+
+    //  }
+
+    if (currentTab === "business") {
+      submitBusiness();
+      if (currentStep === steps.business.length - 1) {
+        setCurrentTab("assessment");
+        setCurrentStep(0);
+        return;
+      }
+    }
+
+    if (currentTab === "assessment") {
+      submitAssessment();
+      if (currentStep === steps.assessment.length - 1) {
+        setCurrentTab("security");
+        setCurrentStep(0);
+        return;
+      }
+    }
+
+    if (currentTab === "security") {
+      if (currentStep === steps.security.length - 1) {
+        submitBusiness();
+        submitSecurity();
+        submitAssessment();
+
+        submitAnalyze();
+        alert("🎉 All Steps Completed!");
+        console.log("🚀 Final Data:", finalData);
+        setFormFilled(true);
+        return;
+      } else {
+        submitSecurity();
+      }
+    }
+
+    setCurrentStep((prev) => prev + 1);
+  };
+
+  // ✅ **Handle Previous Step**
+  const handlePrevious = () => {
+    if (currentStep > 0) {
+      setCurrentStep((prev) => prev - 1);
+    } else {
+      if (currentTab === "assessment") {
+        setCurrentTab("business");
+        setCurrentStep(steps.business.length - 1);
+      } else if (currentTab === "security") {
+        setCurrentTab("assessment");
+        setCurrentStep(0);
+      }
+    }
+  };
+
+  useEffect(() => {
+    // check step from backend and retrive data of form and set in to data
+    const fetchData = async () => {
+      try {
+        const response = await api.get("/get/current-step");
+        console.log("Data:", response.data);
+        if (response.data.status) {
+          console.log(response.data);
+          localStorage.setItem("uniqueId", response.data.uniqueId);
+          console.log(response.data?.businessQuestions?.businessQuestions);
+
+          setFinalData({
+            businessQuestions:
+              response.data?.businessQuestions?.businessQuestions ||
+              initialData.businessQuestions,
+            securityQuestions:
+              response.data?.securityQuestions?.securityQuestions ||
+              initialData.securityQuestions,
+            assessmentData:
+              response.data?.assessmentData?.assessmentData ||
+              initialData.assessmentData,
+          });
+        } else {
+          let uniqueId = "";
+          const generateUniqueString = () => {
+            const randomNum = Math.floor(100000 + Math.random() * 900000); // 6-digit random number
+            const timestamp = Date.now(); // Current timestamp in milliseconds
+            return `${randomNum}${timestamp}`;
+          };
+          uniqueId = generateUniqueString();
+          localStorage.setItem("uniqueId", uniqueId);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchData();
+
+    // setlocalstorage uniqestring
+
+    // and setstep
+
+    // if all step is completed then create new uniqe string
+  }, []);
+
+  const StepComponent = steps[currentTab][currentStep];
+
+  if (formfilled) {
+    return (
+      <>
+        <Report reportData={reportData} />
+      </>
+    );
+  }
+
+  return (
+    <div className="px-5">
+
+
+
+      <div className="tabcontainer flex gap-1 text-[#00D2D4] border-b border-white">
+        <button
+          //  disabled={currentTab === "security" || }
+          onClick={() => {
+            currentTab !== "business" && setCurrentTab("business");
+
+            setCurrentStep(0);
+          }}
+          className={`px-4 py-2 hover:bg-white rounded-t-md hover:text-gray-700 ${
+            currentTab == "business" ? "bg-white text-gray-700" : ""
+          }`}
+        >
+          Business
+        </button>
+        <button
+        disabled={!stepBusinessCompleted}
+          onClick={() => {
+            currentTab !== "assessment" && setCurrentTab("assessment");
+            setCurrentStep(0);
+          }}
+          className={`px-4 py-2 hover:bg-white rounded-t-md hover:text-gray-700 ${
+            currentTab == "assessment" ? "bg-white text-gray-700" : ""
+          }`}
+        >
+          Assessment
+        </button>
+        <button
+                disabled={!stepAssessmentCompleted}
+
+          onClick={() => {
+            currentTab !== "security" && setCurrentTab("security");
+            setCurrentStep(0);
+          }}
+          className={`px-4 py-2 hover:bg-white rounded-t-md hover:text-gray-700 ${
+            currentTab == "security" ? "bg-white text-gray-700" : ""
+          }`}
+        >
+          {" "}
+          Security
+        </button>
+      </div>
+
+      <p className=" text-red-500">
+        {stepError.length >= 1 ? (
+          <>
+            {stepError.map((i, index) => (
+              <span key={index} className="mr-1">
+                {i} ,
+              </span>
+            ))}
+            are required
+          </>
+        ) : null}
+      </p>
+      {/* 
+        <h2 className="text-xl font-bold">
+          Step {currentStep + 1} of {steps[currentTab].length} ({currentTab.toUpperCase()})
+        </h2> */}
+      <div className="form-data pt-5 min-h-[60vh]">
+        <StepComponent
+          setStepError={setStepError}
+          stepError={stepError}
+          formData={
+            currentTab === "business"
+              ? finalData.businessQuestions
+              : currentTab === "assessment"
+              ? finalData.assessmentData
+              : finalData.securityQuestions
+          }
+          handleChange={handleChange}
+          handleArrayChange={handleArrayChange}
+        />
+      </div>
+
+      <div className="flex justify-end pb-10 gap-10 mt-5">
+        <button
+          onClick={handlePrevious}
+          disabled={currentTab === "business" && currentStep === 0}
+          className={`px-4 py-2 bg-gray-500 text-white rounded ${
+            currentTab === "business" && currentStep === 0 ? "invisible" : ""
+          } disabled:opacity-50`}
+        >
+          Previous
+        </button>
+
+        <button
+          onClick={handleNext}
+          className="px-4 py-2 bg-blue-500 text-white rounded"
+        >
+          {currentTab === "security" &&
+          currentStep === steps.security.length - 1
+            ? "Submit"
+            : "Next"}
+        </button>
+      </div>
+      <h2 className="text-xl font-bold">
+        <StepIndicator currentTab={currentTab} currentStep={currentStep} />
+      </h2>
+    </div>
+  );
+};
+
+export default AuthGuard(Form);
+
